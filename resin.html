@@ -1,0 +1,1744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resin Collection | Al Noor Art</title>
+
+<!-- BOOTSTRAP -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================
+   GENERAL
+===================================== */
+
+:root {
+    --primary: #173b35;
+    --primary-light: #254e45;
+    --gold: #b8893e;
+    --gold-light: #d8bd83;
+    --cream: #f8f5ed;
+    --white: #fffefa;
+    --text: #766b58;
+    --border: #e7dfcf;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--primary);
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--gold);
+    color: white;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+/* =================================
+   NAVBAR
+================================= */
+
+.header {
+    width: 100%;
+    min-height: 92px;
+    background: #f8f5ed;
+    border-bottom: 1px solid #e7dfcf;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    padding: 0 6%;
+}
+
+.header .navbar {
+    min-height: 92px;
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+}
+
+/* LOGO AREA */
+
+.navbar-brand {
+    text-decoration: none;
+    padding: 0;
+    margin: 0;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo-area img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    font-weight: 500;
+    color: #173b35;
+    line-height: 1.2;
+}
+
+.brand-tagline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    color: #b8893e;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 30px;
+}
+
+.navigation .nav-link {
+    text-decoration: none;
+    color: #173b35;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s;
+    padding: 8px 0;
+}
+
+.navigation .nav-link:hover {
+    color: #b8893e;
+}
+
+/* =====================================
+   NAVBAR SEARCH - GOLD ROUND DESIGN
+===================================== */
+
+.nav-search {
+    width: 260px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #fffefa;
+    border: 3px;
+    border-radius: 50px;
+
+    padding: 3px 4px 3px 15px;
+
+    box-shadow: 0 2px 6px rgba(184,137,62,0.18);
+
+    transition: 0.3s ease;
+}
+
+.nav-search:focus-within {
+    box-shadow: 0 3px 12px rgba(184,137,62,0.3);
+    border-color: #b8893e;
+}
+
+/* INPUT */
+
+.nav-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #173b35;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+
+    padding: 0 8px;
+}
+
+.nav-search input::placeholder {
+    color: #999184;
+    font-size: 13px;
+}
+
+/* SEARCH BUTTON */
+
+.nav-search button {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #665f50;
+    color: #fffefa;
+
+    font-size: 19px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.nav-search button:hover {
+    background: #173b35;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* MOBILE */
+
+@media (max-width: 991px) {
+
+    .nav-search {
+        width: 100%;
+        max-width: 300px;
+        height: 43px;
+    }
+
+    .nav-search input {
+        width: 100%;
+    }
+
+}
+
+
+/* WISHLIST AND CART */
+
+.nav-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #173b35;
+    font-size: 21px;
+    width: 35px;
+    height: 35px;
+    transition: 0.3s;
+}
+
+.nav-icon:hover {
+    color: #b8893e;
+    transform: translateY(-2px);
+}
+
+/* COUNT BADGE */
+
+.icon-count {
+    position: absolute;
+    top: -7px;
+    right: -9px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 50%;
+    background: #b8893e;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* MOBILE NAVBAR */
+
+@media (max-width: 991px) {
+
+    .header {
+        padding: 0 4%;
+    }
+
+    .header .navbar {
+        min-height: 75px;
+    }
+
+    .logo-area img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-name {
+        font-size: 24px;
+    }
+
+    .brand-tagline {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .navbar-toggler {
+        border: 1px solid #b8893e;
+        box-shadow: none !important;
+    }
+
+    .navigation {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 0;
+    }
+
+    .nav-search {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .nav-search input {
+        width: 100%;
+        flex: 1;
+    }
+
+    .nav-icon {
+        margin: 5px 0;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .brand-tagline {
+        font-size: 6px;
+    }
+
+    .logo-area img {
+        width: 38px;
+        height: 38px;
+    }
+
+}
+
+/* =====================================
+   PRODUCT SECTION
+===================================== */
+
+.product-section {
+    width: 100%;
+    padding: 85px 6% 100px;
+    background:
+        radial-gradient(circle at top right,
+        rgba(184,137,62,0.07), transparent 35%),
+        var(--cream);
+}
+
+/* HEADING */
+
+.product-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.product-heading span {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.product-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+    font-size: clamp(32px,4vw,48px);
+    font-weight: 500;
+    margin: 10px 0 18px;
+    line-height: 1.2;
+}
+
+.product-heading h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto 0;
+}
+
+.product-heading p {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+/* =====================================
+   SEARCH BAR
+===================================== */
+
+.search-wrapper {
+    width: 100%;
+    max-width: 560px;
+    margin: 35px auto 55px;
+    padding: 0 10px;
+}
+
+.search-label {
+    display: block;
+    color: #d8a832;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-left: 40px;
+    margin-bottom: 5px;
+}
+
+.search-bar {
+    width: 100%;
+    height: 82px;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 4px solid #e5b43d;
+    border-radius: 50px;
+    padding: 5px 7px 5px 25px;
+    box-shadow: 0 2px 8px rgba(184,137,62,0.25);
+    transition: 0.3s;
+}
+
+.search-bar:focus-within {
+    box-shadow: 0 4px 18px rgba(184,137,62,0.3);
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--primary);
+    font-size: 15px;
+    padding: 0 10px;
+}
+
+.search-bar input::placeholder {
+    color: #b1a795;
+    font-size: 13px;
+}
+
+.search-bar button {
+    width: 66px;
+    height: 66px;
+    min-width: 66px;
+    border: none;
+    border-radius: 50%;
+    background: #665f50;
+    color: #fff;
+    font-size: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-bar button:hover {
+    background: var(--primary);
+    transform: scale(1.05);
+}
+
+#searchMessage {
+    text-align: center;
+    color: var(--text);
+    font-size: 12px;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+/* =====================================
+   PRODUCT GRID
+===================================== */
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 28px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+/* PRODUCT CARD */
+
+.product-card {
+    background: var(--white);
+    border: 1px solid rgba(184,137,62,0.18);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    transition: 0.4s;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(23,59,53,0.12);
+    border-color: var(--gold-light);
+}
+
+/* PRODUCT IMAGE */
+
+.product-image {
+    width: 100%;
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    background: #eee9dd;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.8s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.08);
+}
+
+.product-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(23,59,53,0.02),
+        transparent 65%,
+        rgba(23,59,53,0.08)
+    );
+    pointer-events: none;
+}
+
+/* BADGE */
+
+.product-badge {
+    position: absolute;
+    top: 16px;
+    left: 15px;
+    z-index: 2;
+    background: var(--primary);
+    color: white;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 8px 13px;
+    letter-spacing: 1.5px;
+    border-radius: 2px;
+}
+
+/* WISHLIST */
+
+.wishlist-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(184,137,62,0.2);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--primary);
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wishlist-btn:hover,
+.wishlist-btn.wish-active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* PRODUCT INFO */
+
+.product-info {
+    padding: 24px 20px 22px;
+}
+
+.product-category {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.product-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--primary);
+    margin: 0 0 10px;
+    line-height: 1.4;
+    transition: 0.3s;
+}
+
+.product-card:hover .product-info h3 {
+    color: var(--gold);
+}
+
+.product-description {
+    font-size: 11px;
+    color: var(--text);
+    line-height: 1.8;
+    min-height: 40px;
+    margin-bottom: 13px;
+}
+
+/* RATING */
+
+.product-rating {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.product-rating span {
+    color: #958b7c;
+    font-size: 10px;
+    letter-spacing: 0;
+}
+
+/* PRICE */
+
+.product-price {
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+/* CART BUTTON */
+
+.cart-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 15px;
+    border: 1px solid var(--primary);
+    border-radius: 3px;
+    background: var(--primary);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.3s;
+}
+
+.cart-btn i {
+    font-size: 13px;
+}
+
+.cart-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+/* BOTTOM BORDER */
+
+.product-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--gold);
+    transition: 0.45s;
+}
+
+.product-card:hover::after {
+    width: 100%;
+}
+
+/* NO RESULTS */
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 40px 15px;
+    color: var(--text);
+    grid-column: 1 / -1;
+}
+
+.no-results i {
+    font-size: 40px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.no-results h3 {
+    font-family: 'Playfair Display',serif;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:1199px) {
+
+    .product-container {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 22px;
+    }
+
+    .product-image {
+        height: 260px;
+    }
+
+    .navigation {
+        gap: 22px;
+    }
+}
+
+@media(max-width:991px) {
+
+    .header {
+        padding: 0 4%;
+    }
+
+    .header .navbar {
+        min-height: 72px;
+    }
+
+    .logo-area {
+        gap: 9px;
+    }
+
+    .logo-area img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .brand-name {
+        font-size: 26px;
+    }
+
+    .brand-tagline {
+        font-size: 7px;
+        letter-spacing: 1.2px;
+    }
+
+    .navigation {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 20px 5px;
+        width: 100%;
+    }
+
+    .navigation a {
+        font-size: 13px;
+        padding: 7px 0;
+    }
+
+    .product-section {
+        padding: 70px 5%;
+    }
+
+    .product-container {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 20px;
+    }
+}
+
+@media(max-width:576px) {
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    .brand-tagline {
+        font-size: 6px;
+        letter-spacing: 0.8px;
+    }
+
+    .logo-area img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .header .navbar {
+        min-height: 65px;
+    }
+
+    .product-section {
+        padding: 50px 4%;
+    }
+
+    .product-heading span {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    .product-heading h2 {
+        font-size: 28px;
+    }
+
+    .product-heading p {
+        font-size: 11px;
+    }
+
+    .search-wrapper {
+        margin: 25px auto 35px;
+        padding: 0;
+    }
+
+    .search-label {
+        font-size: 14px;
+        margin-left: 25px;
+    }
+
+    .search-bar {
+        height: 62px;
+        border-width: 3px;
+        padding: 4px 5px 4px 15px;
+    }
+
+    .search-bar button {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 21px;
+    }
+
+    .search-bar input {
+        font-size: 12px;
+    }
+
+    .product-container {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 165px;
+    }
+
+    .product-info {
+        padding: 15px 11px;
+    }
+
+    .product-category {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+    .product-info h3 {
+        font-size: 15px;
+    }
+
+    .product-description {
+        font-size: 10px;
+        min-height: 45px;
+        line-height: 1.6;
+    }
+
+    .product-rating {
+        font-size: 11px;
+    }
+
+    .product-rating span {
+        font-size: 9px;
+    }
+
+    .product-price {
+        font-size: 19px;
+    }
+
+    .product-badge {
+        font-size: 7px;
+        padding: 6px 8px;
+        top: 10px;
+        left: 9px;
+    }
+
+    .wishlist-btn {
+        width: 29px;
+        height: 29px;
+        font-size: 12px;
+        top: 10px;
+        right: 9px;
+    }
+
+    .cart-btn {
+        font-size: 8px;
+        padding: 10px 8px;
+        letter-spacing: 0.7px;
+        min-height: 38px;
+    }
+}
+
+@media(max-width:360px) {
+
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 250px;
+    }
+
+    .product-info h3 {
+        font-size: 18px;
+    }
+}
+/* FOOTER SECTION */
+
+.footer-section {
+    background: #173b35;
+    color: #f8f5ed;
+    padding: 65px 7% 0;
+}
+
+/* FOOTER CONTAINER */
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1.3fr;
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+/* BRAND */
+
+.footer-about h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #d5b477;
+    margin-bottom: 5px;
+}
+
+.footer-tagline {
+    color: #d5b477;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.footer-about > p {
+    color: #ddd7c9;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* SOCIAL ICONS */
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.footer-social a {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d5b477;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #d5b477;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    background: #d5b477;
+    color: #173b35;
+}
+
+/* FOOTER HEADINGS */
+
+.footer-links h3,
+.footer-contact h3 {
+    font-family: Georgia, serif;
+    color: #d5b477;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+/* FOOTER LINKS */
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 14px;
+}
+
+.footer-links ul li a {
+    color: #ddd7c9;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+    color: #d5b477;
+    padding-left: 5px;
+}
+
+/* CONTACT */
+
+.footer-contact p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ddd7c9;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.footer-contact i {
+    color: #d5b477;
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    border-top: 1px solid rgba(213, 180, 119, 0.3);
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-bottom p {
+    color: #ddd7c9;
+    font-size: 13px;
+    margin: 0;
+}
+
+.footer-bottom i {
+    color: #d5b477;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-section {
+        padding: 45px 7% 0;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- HEADER START -->
+<header class="header">
+
+    <nav class="navbar navbar-expand-lg">
+
+        <!-- LOGO -->
+        <a class="navbar-brand" href="index.html">
+
+            <div class="logo-area">
+
+                <img src="logo.png" alt="Al Noor Art Logo">
+
+                <div class="brand-details">
+                    <div class="brand-name">Al Noor Art</div>
+
+                    <div class="brand-tagline">
+                        ARABIC CALLIGRAPHY &amp; RESIN ART
+                    </div>
+                </div>
+
+            </div>
+
+        </a>
+
+        <!-- MOBILE TOGGLER -->
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- NAVIGATION -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <div class="navigation ms-auto">
+
+                <a href="index.html" class="nav-link">Home</a>
+
+                <a href="index.html#collection" class="nav-link">
+                    Collection
+                </a>
+
+                <!-- SEARCH -->
+                <div class="nav-search">
+
+                    <input type="search"
+                           id="productSearch"
+                           placeholder="Search products..."
+                           aria-label="Search products">
+
+                    <button type="button"
+                            id="searchButton"
+                            aria-label="Search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                    </button>
+
+                </div>
+
+                <!-- WISHLIST -->
+                <a href="wishlist.html"
+                   class="nav-icon"
+                   aria-label="Wishlist">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                    <span class="icon-count" id="wishlist-count">0</span>
+
+                </a>
+
+                <!-- CART -->
+                <a href="cart.html"
+                   class="nav-icon"
+                   aria-label="Cart">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <span class="icon-count" id="cart-count">0</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+<!-- HEADER END -->
+
+<!-- PRODUCT SECTION -->
+
+<section class="product-section" id="products">
+
+    <div class="product-heading">
+        <span>HANDMADE COLLECTION</span>
+        <h2>Our Exclusive Products</h2>
+        <p>Discover beautiful handmade creations crafted with love and elegance.</p>
+    </div>
+
+    <div class="product-container">
+
+        <!-- PRODUCT 1 -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="product-badge">BEST SELLER</span>
+                <img src="img23.jpg" alt="Arabic Calligraphy">
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">Resin </span>
+                <h3>resin art</h3>
+                <p class="product-description">Elegant handmade calligraphy wall art.</p>
+                <div class="product-rating">★★★★★ <span>(12 Reviews)</span></div>
+                <div class="product-price">₹1,499.00</div>
+                <button class="cart-btn">ADD TO CART <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="product-badge">NEW</span>
+                <img src="img11.jpg" alt="Resin Art">
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">RESIN ART</span>
+                <h3>resin art</h3>
+                <p class="product-description">Beautiful luxury resin art creation.</p>
+                <div class="product-rating">★★★★★ <span>(8 Reviews)</span></div>
+                <div class="product-price">₹1,299.00</div>
+                <button class="cart-btn">ADD TO CART <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="product-badge">LIMITED</span>
+                <img src="img12.jpg" alt="Resin Clock">
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">RESIN DECOR</span>
+                <h3>keychain </h3>
+                <p class="product-description">Stylish handmade decorative wall clock.</p>
+                <div class="product-rating">★★★★★ <span>(10 Reviews)</span></div>
+                <div class="product-price">₹1,899.00</div>
+                <button class="cart-btn">ADD TO CART <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- PRODUCT 4 -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="product-badge">SALE</span>
+                <img src="img57.jpg" alt="Handmade Resin Art">
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">HANDMADE ART</span>
+                <h3>Premium gift combo</h3>
+                <p class="product-description">Unique handcrafted art for your home.</p>
+                <div class="product-rating">★★★★★ <span>(15 Reviews)</span></div>
+                <div class="product-price">₹999.00</div>
+                <button class="cart-btn">ADD TO CART <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- PRODUCT 5 -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="product-badge">SALE</span>
+                <img src="img14.jpg" alt="Handmade Resin Art">
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">HANDMADE ART</span>
+                <h3>jewellery combo</h3>
+                <p class="product-description">Unique handcrafted art for your home.</p>
+                <div class="product-rating">★★★★★ <span>(15 Reviews)</span></div>
+                <div class="product-price">₹999.00</div>
+                <button class="cart-btn">ADD TO CART <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- PRODUCT 6 -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="product-badge">SALE</span>
+                <img src="img15.jpg" alt="Handmade Resin Art">
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">HANDMADE ART</span>
+                <h3>Earrings</h3>
+                <p class="product-description">Unique handcrafted art for your home.</p>
+                <div class="product-rating">★★★★★ <span>(15 Reviews)</span></div>
+                <div class="product-price">₹999.00</div>
+                <button class="cart-btn">ADD TO CART <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- PRODUCT 7 -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="product-badge">SALE</span>
+                <img src="img16.jpg" alt="Handmade Resin Art">
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">HANDMADE ART</span>
+                <h3>jewellery combo</h3>
+                <p class="product-description">Unique handcrafted art for your home.</p>
+                <div class="product-rating">★★★★★ <span>(15 Reviews)</span></div>
+                <div class="product-price">₹999.00</div>
+                <button class="cart-btn">ADD TO CART <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+         <!-- PRODUCT 8 -->
+        <div class="product-card">
+            <div class="product-image">
+                <span class="product-badge">BEST SELLER</span>
+                <img src="img22.jpg" alt="Arabic Calligraphy">
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">Resin </span>
+                <h3>resin art</h3>
+                <p class="product-description">Elegant handmade calligraphy wall art.</p>
+                <div class="product-rating">★★★★★ <span>(12 Reviews)</span></div>
+                <div class="product-price">₹1,499.00</div>
+                <button class="cart-btn">ADD TO CART <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+
+    </div>
+</section>
+<!-- FOOTER SECTION START -->
+<footer class="footer-section">
+    <div class="footer-container">
+        <!-- BRAND -->
+        <div class="footer-about">
+            <h2>Al Noor Art</h2>
+            <p class="footer-tagline">
+                ARABIC CALLIGRAPHY & RESIN ART
+            </p>
+            <p>
+                Discover the beauty of handmade Arabic
+                calligraphy and unique resin art,
+                crafted with love and creativity.
+            </p>
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+            </div>
+        </div>
+        <!-- QUICK LINKS -->
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#collection">Collection</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+        <!-- OUR COLLECTION -->
+        <div class="footer-links">
+            <h3>Our Collection</h3>
+             <ul>
+                <li><a href="Arabicart.html">Arabic Calligraphy</a></li>
+                <li><a href="resin.html">Resin Art</a></li>
+                <li><a href="clock.html">Resin clock Design</a></li>
+                <li><a href="frames.html">Framed Calligraphy</a></li>
+                <li><a href="Table.html">Table Design</a></li>
+                
+            </ul>
+        </div>
+        <!-- CONTACT -->
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Kerala, India
+            </p>
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +91 98765 43210
+            </p>
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                alnoorart@gmail.com
+            </p>
+        </div>
+    </div>
+    <!-- FOOTER BOTTOM -->
+    <div class="footer-bottom">
+        <p>
+            © 2026 Al Noor Art. All Rights Reserved.
+        </p>
+        <p>
+            Crafted with <i class="fa-solid fa-heart"></i>
+            for Art & Elegance.
+        </p>
+    </div>
+</footer>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ======================================
+// AL NOOR ART - CART & WISHLIST
+// ======================================
+
+// LOAD SAVED DATA
+let cart = JSON.parse(localStorage.getItem("alnoorCart")) || [];
+let wishlist = JSON.parse(localStorage.getItem("alnoorWishlist")) || [];
+
+// SAVE DATA
+function saveData() {
+    localStorage.setItem("alnoorCart", JSON.stringify(cart));
+    localStorage.setItem("alnoorWishlist", JSON.stringify(wishlist));
+    updateCounts();
+}
+
+// GET UNIQUE PRODUCT DETAILS
+function getProductDetails(card) {
+    const name = card.querySelector(".product-info h3").textContent.trim();
+
+    const priceText = card.querySelector(".product-price").textContent;
+    const price = Number(priceText.replace(/[₹,\s]/g, ""));
+
+    const image = card.querySelector(".product-image img").getAttribute("src");
+
+    return {
+        id: image,
+        name: name,
+        price: price,
+        image: image
+    };
+}
+
+// UPDATE NAVBAR COUNTS
+function updateCounts() {
+    const cartCount = document.getElementById("cart-count");
+    const wishlistCount = document.getElementById("wishlist-count");
+
+    if (cartCount) {
+        cartCount.textContent = cart.reduce(
+            (total, item) => total + Number(item.quantity || 0), 0
+        );
+    }
+
+    if (wishlistCount) {
+        wishlistCount.textContent = wishlist.length;
+    }
+}
+
+// ======================================
+// ADD TO CART
+// ======================================
+
+document.querySelectorAll(".cart-btn").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const card = this.closest(".product-card");
+        const product = getProductDetails(card);
+
+        const existingProduct = cart.find(
+            item => item.id === product.id
+        );
+
+        if (existingProduct) {
+            existingProduct.quantity += 1;
+        } else {
+            cart.push({
+                ...product,
+                quantity: 1
+            });
+        }
+
+        saveData();
+
+        alert(product.name + " added to cart!");
+
+    });
+
+});
+
+// ======================================
+// WISHLIST
+// ======================================
+
+document.querySelectorAll(".wishlist-btn").forEach(button => {
+
+    const card = button.closest(".product-card");
+    const product = getProductDetails(card);
+    const icon = button.querySelector("i");
+
+    // RESTORE SAVED WISHLIST STATUS
+    if (wishlist.some(item => item.id === product.id)) {
+        icon.classList.remove("fa-regular");
+        icon.classList.add("fa-solid");
+        button.classList.add("wish-active");
+    }
+
+    button.addEventListener("click", function() {
+
+        const index = wishlist.findIndex(
+            item => item.id === product.id
+        );
+
+        if (index === -1) {
+
+            wishlist.push(product);
+
+            icon.classList.remove("fa-regular");
+            icon.classList.add("fa-solid");
+            button.classList.add("wish-active");
+
+            alert(product.name + " added to wishlist!");
+
+        } else {
+
+            wishlist.splice(index, 1);
+
+            icon.classList.remove("fa-solid");
+            icon.classList.add("fa-regular");
+            button.classList.remove("wish-active");
+
+            alert(product.name + " removed from wishlist!");
+
+        }
+
+        saveData();
+
+    });
+
+});
+
+// ======================================
+// INITIALIZE
+// ======================================
+
+updateCounts();
+
+/* =====================================
+   PRODUCT SEARCH
+===================================== */
+
+const productSearch = document.getElementById("productSearch");
+
+const searchButton = document.getElementById("searchButton");
+
+const searchMessage = document.getElementById("searchMessage");
+
+const noResults = document.getElementById("noResults");
+
+const productCards = document.querySelectorAll(".product-card");
+
+
+// SEARCH FUNCTION
+
+function searchProducts() {
+
+    const searchValue = productSearch.value
+        .toLowerCase()
+        .trim();
+
+    let found = 0;
+
+    productCards.forEach(card => {
+
+        const productName = card.querySelector("h3")
+            .textContent.toLowerCase();
+
+        const category = card.querySelector(".product-category")
+            .textContent.toLowerCase();
+
+        const description = card.querySelector(".product-description")
+            .textContent.toLowerCase();
+
+        const matches =
+            productName.includes(searchValue) ||
+            category.includes(searchValue) ||
+            description.includes(searchValue);
+
+        if (matches) {
+
+            card.style.display = "";
+
+            found++;
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+
+    // SEARCH MESSAGE
+
+    if (searchValue === "") {
+
+        searchMessage.textContent = "";
+
+    } else if (found === 0) {
+
+        searchMessage.textContent = "No products found!";
+
+    } else {
+
+        searchMessage.textContent =
+            found + " product(s) found";
+
+    }
+
+
+    // NO RESULTS MESSAGE
+
+    if (noResults) {
+
+        noResults.style.display =
+            (searchValue !== "" && found === 0)
+            ? "block"
+            : "none";
+
+    }
+
+}
+
+
+// SEARCH BUTTON CLICK
+
+searchButton.addEventListener("click", function() {
+
+    searchProducts();
+
+});
+
+
+// LIVE SEARCH WHILE TYPING
+
+productSearch.addEventListener("input", function() {
+
+    searchProducts();
+
+});
+
+
+// ENTER KEY SEARCH
+
+productSearch.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+
+        event.preventDefault();
+
+        searchProducts();
+
+    }
+
+});
+
+
+// ESCAPE KEY - CLEAR SEARCH
+
+productSearch.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        productSearch.value = "";
+
+        searchProducts();
+
+    }
+
+});
+
+
+/* =====================================
+   INITIALIZE
+===================================== */
+
+updateCounts();
+
+
+</script>
+</body>
+</html>

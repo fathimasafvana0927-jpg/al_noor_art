@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Wishlist | Al Noor Art</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #173b35;
+    --primary-light: #254e45;
+    --gold: #b8893e;
+    --gold-light: #d8bd83;
+    --cream: #f8f5ed;
+    --white: #fffefa;
+    --text: #766b58;
+    --border: #e7dfcf;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--primary);
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--gold);
+    color: white;
+}
+
+/* ================= HEADER / NAVBAR ================= */
+
+.header {
+    width: 100%;
+    min-height: 88px;
+    padding: 0 5%;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+}
+
+.header .navbar {
+    min-height: 88px;
+    padding: 8px 0;
+}
+
+.navbar-brand {
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-area img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.brand-name {
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.brand-tagline {
+    margin-top: 5px;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 25px;
+}
+
+.navigation .nav-link {
+    padding: 8px 0;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.navigation .nav-link:hover {
+    color: var(--gold);
+}
+
+/* NAVBAR SEARCH */
+
+.nav-search {
+    width: 250px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 4px 3px 15px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    box-shadow: 0 2px 8px rgba(184,137,62,.10);
+    transition: .3s;
+}
+
+.nav-search:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 3px 12px rgba(184,137,62,.22);
+}
+
+.nav-search input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--primary);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.nav-search input::placeholder {
+    color: #999184;
+    opacity: 1;
+}
+
+.nav-search button {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gold);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-search button:hover {
+    background: var(--primary);
+}
+
+/* WISHLIST / CART ICONS */
+
+.nav-icon {
+    position: relative;
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 20px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.nav-icon:hover {
+    color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.icon-count {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--gold);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* ================= WISHLIST SECTION ================= */
+
+.wishlist-section {
+    min-height: 65vh;
+    width: 100%;
+    padding: 80px 6% 100px;
+    background:
+        radial-gradient(circle at top right, rgba(184,137,62,.07), transparent 35%),
+        var(--cream);
+}
+
+.wishlist-heading {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.wishlist-heading span {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.wishlist-heading h1 {
+    margin: 10px 0 18px;
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.wishlist-heading h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 2px;
+    margin: 20px auto 0;
+    background: var(--gold);
+}
+
+.wishlist-heading p {
+    max-width: 550px;
+    margin: 0 auto;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* WISHLIST GRID */
+
+.wishlist-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.wishlist-card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid rgba(184,137,62,.18);
+    border-radius: 10px;
+    transition: .35s ease;
+}
+
+.wishlist-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold-light);
+    box-shadow: 0 18px 40px rgba(23,59,53,.12);
+}
+
+.wishlist-image-wrap {
+    width: 100%;
+    height: 270px;
+    overflow: hidden;
+    background: #f1ede4;
+}
+
+.wishlist-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.wishlist-card:hover img {
+    transform: scale(1.05);
+}
+
+.wishlist-info {
+    padding: 22px 19px;
+}
+
+.wishlist-info h2 {
+    margin: 0;
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.wishlist-category {
+    margin: 7px 0 0;
+    color: var(--text);
+    font-size: 11px;
+}
+
+.wishlist-price {
+    margin: 13px 0 16px;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.cart-btn,
+.remove-btn {
+    width: 100%;
+    min-height: 43px;
+    margin-top: 8px;
+    padding: 11px 12px;
+    border: 1px solid var(--primary);
+    border-radius: 3px;
+    background: var(--primary);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.cart-btn i,
+.remove-btn i {
+    margin-right: 7px;
+}
+
+.cart-btn:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+}
+
+.remove-btn {
+    border-color: var(--border);
+    background: transparent;
+    color: var(--primary);
+}
+
+.remove-btn:hover {
+    border-color: #a94442;
+    background: #a94442;
+    color: white;
+}
+
+/* EMPTY WISHLIST */
+
+.empty-wishlist {
+    grid-column: 1 / -1;
+    padding: 70px 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.empty-wishlist > i {
+    display: block;
+    margin-bottom: 22px;
+    color: var(--gold);
+    font-size: 55px;
+}
+
+.empty-wishlist h2 {
+    margin-bottom: 12px;
+    color: var(--primary);
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+}
+
+.empty-wishlist p {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.continue-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 28px;
+    background: var(--primary);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.continue-btn:hover {
+    transform: translateY(-2px);
+    background: var(--gold);
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 24px 15px;
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1199px) {
+    .wishlist-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+}
+
+@media (max-width: 991px) {
+    .header {
+        padding: 0 4%;
+    }
+
+    .header .navbar {
+        min-height: 75px;
+    }
+
+    .logo-area img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .brand-name {
+        font-size: 25px;
+    }
+
+    .brand-tagline {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .navbar-toggler {
+        border-color: var(--gold);
+        box-shadow: none !important;
+    }
+
+    .navigation {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        padding: 20px 0;
+    }
+
+    .nav-search {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .wishlist-section {
+        padding: 65px 5% 80px;
+    }
+
+    .wishlist-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .wishlist-section {
+        padding: 50px 4% 65px;
+    }
+
+    .wishlist-heading {
+        margin-bottom: 35px;
+    }
+
+    .wishlist-heading h1 {
+        font-size: 31px;
+    }
+
+    .wishlist-heading p {
+        font-size: 11px;
+    }
+
+    .wishlist-container {
+        gap: 12px;
+    }
+
+    .wishlist-image-wrap {
+        height: 165px;
+    }
+
+    .wishlist-info {
+        padding: 13px 10px;
+    }
+
+    .wishlist-info h2 {
+        font-size: 15px;
+    }
+
+    .wishlist-price {
+        margin: 9px 0;
+        font-size: 19px;
+    }
+
+    .cart-btn,
+    .remove-btn {
+        min-height: 37px;
+        padding: 9px 4px;
+        font-size: 8px;
+        letter-spacing: .4px;
+    }
+
+    .empty-wishlist {
+        padding: 48px 12px;
+    }
+
+    .empty-wishlist h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 360px) {
+    .wishlist-container {
+        grid-template-columns: 1fr;
+    }
+
+    .wishlist-image-wrap {
+        height: 230px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    .logo-area img {
+        width: 39px;
+        height: 39px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="header">
+<nav class="navbar navbar-expand-lg navbar-light">
+
+    <a class="navbar-brand" href="index.html">
+        <div class="logo-area">
+            <img src="logo.png" alt="Al Noor Art Logo">
+            <div>
+                <div class="brand-name">Al Noor Art</div>
+                <div class="brand-tagline">ARABIC CALLIGRAPHY &amp; RESIN ART</div>
+            </div>
+        </div>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+        <div class="navigation ms-auto">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="index.html#collection" class="nav-link">Collection</a>
+
+           
+
+            <a href="wishlist.html" class="nav-icon" aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <span class="icon-count" id="wishlist-count">0</span>
+            </a>
+
+            <a href="cart.html" class="nav-icon" aria-label="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="icon-count" id="cart-count">0</span>
+            </a>
+        </div>
+    </div>
+</nav>
+</header>
+
+<!-- ================= WISHLIST ================= -->
+<main>
+<section class="wishlist-section">
+
+    <div class="wishlist-heading">
+        <span>YOUR FAVOURITES</span>
+        <h1>My Wishlist</h1>
+        <p>Your favourite handmade creations in one place.</p>
+    </div>
+
+    <div class="wishlist-container" id="wishlist-container" aria-live="polite"></div>
+
+</section>
+</main>
+
+<footer>
+    © 2026 Al Noor Art. All Rights Reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+"use strict";
+
+const WISHLIST_KEY = "alnoorWishlist";
+const CART_KEY = "alnoorCart";
+
+/* READ LOCAL STORAGE SAFELY */
+function loadData(key) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(data) ? data : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+/* SUPPORT COMMON PRODUCT FIELD NAMES */
+function normalizeProduct(product) {
+    return {
+        ...product,
+        id: product.id ?? product.productId ?? null,
+        name: product.name || product.title || product.productName || "Art Product",
+        image: product.image || product.img || product.imageUrl || product.productImage || "",
+        price: parsePrice(product.price ?? product.productPrice),
+        quantity: Math.max(1, parseInt(product.quantity, 10) || 1)
+    };
+}
+
+function parsePrice(value) {
+    if (typeof value === "number") {
+        return Number.isFinite(value) ? value : 0;
+    }
+
+    const parsed = Number(String(value ?? "").replace(/[^\d.-]/g, ""));
+    return Number.isFinite(parsed) ? parsed : 0;
+}
+
+let wishlist = loadData(WISHLIST_KEY).map(normalizeProduct);
+let cart = loadData(CART_KEY).map(normalizeProduct);
+
+function saveWishlist() {
+    localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
+}
+
+function saveCart() {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function formatPrice(value) {
+    return "₹" + Number(value).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+/* ESCAPE PRODUCT TEXT BEFORE DISPLAY */
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+/* UPDATE NAVBAR COUNTS */
+function updateCounts() {
+    const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+    document.getElementById("cart-count").textContent = cartCount;
+    document.getElementById("wishlist-count").textContent = wishlist.length;
+}
+
+/* DISPLAY WISHLIST */
+function displayWishlist() {
+    const container = document.getElementById("wishlist-container");
+
+    updateCounts();
+
+    if (wishlist.length === 0) {
+        container.innerHTML = `
+            <div class="empty-wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <h2>Your Wishlist is Empty</h2>
+                <p>Add your favourite products to your wishlist and find them here.</p>
+                <a href="index.html#collection" class="continue-btn">
+                    EXPLORE COLLECTION
+                </a>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = wishlist.map((product, index) => {
+        const name = escapeHTML(product.name);
+        const image = escapeHTML(product.image || "logo.png");
+        const category = escapeHTML(product.category || "Handcrafted Art");
+
+        return `
+            <article class="wishlist-card">
+                <div class="wishlist-image-wrap">
+                    <img src="${image}" alt="${name}"
+                         onerror="this.onerror=null;this.src='logo.png';">
+                </div>
+
+                <div class="wishlist-info">
+                    <h2>${name}</h2>
+                    <div class="wishlist-category">${category}</div>
+                    <div class="wishlist-price">${formatPrice(product.price)}</div>
+
+                    <button type="button" class="cart-btn" data-add-cart="${index}">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        ADD TO CART
+                    </button>
+
+                    <button type="button" class="remove-btn" data-remove="${index}">
+                        <i class="fa-solid fa-trash"></i>
+                        REMOVE
+                    </button>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+/* MATCH PRODUCTS BY ID, OR BY NAME + IMAGE WHEN ID IS NOT PRESENT */
+function sameProduct(a, b) {
+    if (a.id !== null && b.id !== null) {
+        return String(a.id) === String(b.id);
+    }
+
+    return a.name.toLowerCase() === b.name.toLowerCase()
+        && a.image === b.image;
+}
+
+/* REMOVE FROM WISHLIST */
+function removeWishlist(index) {
+    if (!Number.isInteger(index) || !wishlist[index]) return;
+
+    wishlist.splice(index, 1);
+    saveWishlist();
+    displayWishlist();
+}
+
+/* ADD WISHLIST PRODUCT TO CART */
+function addToCart(index) {
+    const product = wishlist[index];
+    if (!product) return;
+
+    const existingProduct = cart.find(item => sameProduct(item, product));
+
+    if (existingProduct) {
+        existingProduct.quantity = Math.max(1, existingProduct.quantity) + 1;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+    updateCounts();
+
+    alert(product.name + " added to your cart!");
+}
+
+/* BUTTON EVENTS */
+document.getElementById("wishlist-container").addEventListener("click", function(event) {
+    const addButton = event.target.closest("[data-add-cart]");
+    const removeButton = event.target.closest("[data-remove]");
+
+    if (addButton) {
+        addToCart(Number(addButton.dataset.addCart));
+    }
+
+    if (removeButton) {
+        removeWishlist(Number(removeButton.dataset.remove));
+    }
+});
+
+
+displayWishlist();
+</script>
+
+</body>
+</html>
